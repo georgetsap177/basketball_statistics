@@ -30,6 +30,7 @@
   Ασίστ: <input type="number" id="assists">
   Λεπτά: <input type="number" id="minutes">
   <button onclick="add()">Καταχώρηση</button>
+  <p id="error" style="color:red"></p>
 
   <h2>ΠΙΝΑΚΑΣ ΣΤΑΤΙΣΤΙΚΩΝ</h2>
   <table>
@@ -52,21 +53,29 @@
 
       // οι 5 τιμές της φόρμας
       var values = [
+        document.getElementById("name").value,
         document.getElementById("shirt").value,
         document.getElementById("points").value,
         document.getElementById("rebounds").value,
         document.getElementById("assists").value,
         document.getElementById("minutes").value
       ];
+      document.getElementById("name").value="";
+      document.getElementById("shirt").value="";
+      document.getElementById("points").value="";
+      document.getElementById("rebounds").value="";
+      document.getElementById("assists").value="";
+      document.getElementById("minutes").value="";
+
 
       // έλεγχος ότι όλα είναι συμπληρωμένα και θετικά
-      if (name == "") {
-        alert("Γράψτε το όνομα του παίκτη");
+      if(name==""){
+        error.innerHTML="Λάθος όνομα. Δώσε άλλο";
         return;
       }
-      for (var i = 0; i < 5; i++) {
-        if (values[i] == "" || values[i] < 0) {
-          alert("Οι τιμές πρέπει να είναι θετικοί αριθμοί");
+      for(var i=0; i<5; i++){
+        if(values[i]=="" || values[i]<0){
+          error.innerHTML="Δόθηκαν λανθασμένα στοιχεία";
           return;
         }
       }
