@@ -48,25 +48,20 @@
     var labels = ["Νο. φανέλας", "Πόντοι", "Ριμπάουντ", "Ασίστ", "Λεπτά"];
 
     function add() {
+      var error = document.getElementById("error");
+      error.innerHTML = "";
+
       var name = document.getElementById("name").value;
       var date = document.getElementById("date").value;
 
-      // οι 5 τιμές της φόρμας
+      // οι 5 τιμές της φόρμας (χωρίς το όνομα)
       var values = [
-        document.getElementById("name").value,
         document.getElementById("shirt").value,
         document.getElementById("points").value,
         document.getElementById("rebounds").value,
         document.getElementById("assists").value,
         document.getElementById("minutes").value
       ];
-      document.getElementById("name").value="";
-      document.getElementById("shirt").value="";
-      document.getElementById("points").value="";
-      document.getElementById("rebounds").value="";
-      document.getElementById("assists").value="";
-      document.getElementById("minutes").value="";
-
 
       // έλεγχος ότι όλα είναι συμπληρωμένα και θετικά
       if(name==""){
@@ -111,6 +106,14 @@
       for (var i = 0; i < 5; i++) {
         document.getElementById("c" + p + i + date).innerHTML = values[i];
       }
+
+      // άδειασμα των πεδίων (στο τέλος, μόνο αν η καταχώρηση πέτυχε)
+      document.getElementById("name").value = "";
+      document.getElementById("shirt").value = "";
+      document.getElementById("points").value = "";
+      document.getElementById("rebounds").value = "";
+      document.getElementById("assists").value = "";
+      document.getElementById("minutes").value = "";
     }
   </script>
 
