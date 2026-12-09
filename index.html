@@ -37,6 +37,16 @@
   <button onclick="showTotal()">Σύνολο πόντων</button>
   <p id="total"></p>
 
+  <h2>Καλύτερος σκόρερ ημέρας</h2>
+  Ημερομηνία:
+  <select id="bestDate">
+    <option value="0">04/12/2026</option>
+    <option value="1">11/12/2026</option>
+    <option value="2">18/12/2026</option>
+  </select>
+  <button onclick="showBest()">Καλύτερος σκόρερ</button>
+  <p id="best"></p>
+
   <h2>ΠΙΝΑΚΑΣ ΣΤΑΤΙΣΤΙΚΩΝ</h2>
   <table>
     <tr>
@@ -114,6 +124,16 @@
         document.getElementById("c" + p + i + date).innerHTML = values[i];
       }
 
+      // κόκκινο κελί αν οι πόντοι είναι 0
+      if (values[1] == 0) {
+        document.getElementById("c" + p + "1" + date).style.backgroundColor = "red";
+      }
+
+      // πράσινο κελί αν οι πόντοι είναι 20 ή περισσότεροι
+      if (values[1] >= 20) {
+        document.getElementById("c" + p + "1" + date).style.backgroundColor = "green";
+      }
+
       // κρατάμε τους πόντους και στον πίνακα points
       points[p][date] = Number(values[1]);
 
@@ -135,6 +155,17 @@
       return sum;
     }
 
+    // θέση του παίκτη με τους περισσότερους πόντους στην ημερομηνία d
+    function bestScorer(d) {
+      var best = 0;                               // υποθέτουμε ότι ο πρώτος είναι ο καλύτερος
+      for (var p = 1; p < players.length; p++) {
+        if (points[p][d] > points[best][d]) {
+          best = p;                               // βρήκαμε κάποιον με περισσότερους πόντους
+        }
+      }
+      return best;
+    }
+
     // εμφάνιση των συνολικών πόντων για το όνομα που δίνει ο χρήστης
     function showTotal() {
       var name = document.getElementById("search").value;
@@ -143,8 +174,29 @@
 
       if (p == -1) {
         total.innerHTML = "Ανύπαρκτος παίκτης";
-      } else {
+      }
+      else {
         total.innerHTML = "Σύνολο πόντων του " + name + ": " + totalPoints(p);
+      }
+    }
+
+    // εμφάνιση του καλύτερου σκόρερ για την ημερομηνία που διάλεξε ο χρήστης
+    function showBest() {
+      var d = document.getElementById("bestDate").value;
+      var best = document.getElementById("best");
+
+      if (players.length == 0) {
+        best.innerHTML = "Δεν έχει καταχωρηθεί κανένας παίκτης";
+        return;
+      }
+
+      var b = bestScorer(d);
+
+      if (points[b][d] == 0) {
+        best.innerHTML = "Δεν υπάρχουν στατιστικά για αυτή την ημερομηνία";
+      }
+      else {
+        best.innerHTML = "Καλύτερος σκόρερ: " + players[b] + " με " + points[b][d] + " πόντους";
       }
     }
   </script>
